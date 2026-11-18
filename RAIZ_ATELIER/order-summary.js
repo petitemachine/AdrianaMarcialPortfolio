@@ -7,7 +7,8 @@
       const quantity = units(i);
       const unit = i.name === 'Pan de Muerto' ? 650 : base[i.name];
       if (!Number.isInteger(quantity) || quantity < 1 || unit === undefined) throw Error('Invalid basket');
-      return {...i, quantity, cents: quantity * unit};
+      const cents=i.name==='Talavera Conchas' && i.pack===5 ? i.count*(2000+(i.extra||0)*450) : quantity*unit;
+      return {...i, quantity, cents};
     });
     const pan = lines.filter(i => i.name === 'Pan de Muerto').reduce((n,i) => n+i.quantity,0);
     const best = [0];

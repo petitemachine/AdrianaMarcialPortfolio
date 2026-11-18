@@ -58,7 +58,8 @@
       ...(s.conchaDiscount?['Traditional concha discount: −'+currency(s.conchaDiscount)]:[]),
       '',s.quantity+' pieces in ONE order / piezas en UN pedido','Subtotal: '+currency(s.total),
       'Date: '+dateInput.selectedOptions[0].textContent+' ('+dateInput.value+')',
-      'Method: '+fulfilment.value,
+      'Method: '+(fulfilment.value==='Agreed meeting point'?'Agreed meeting point / Punto de encuentro acordado':fulfilment.value),
+      ...(fulfilment.value==='Agreed meeting point'?['Meeting place and time subject to confirmation / Lugar y horario sujetos a confirmación.']:[]),
       ...(fulfilment.value==='Delivery'?['Address: '+document.getElementById('delivery-area').value.trim(),'Delivery fee pending confirmation; not included in subtotal.']:[]),
       ...(document.getElementById('order-details').value.trim()?['Notes: '+document.getElementById('order-details').value.trim()]:[]),
       'Availability and payment pending confirmation.'].join('\n');
