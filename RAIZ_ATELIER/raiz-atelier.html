@@ -306,8 +306,8 @@
 
     <section aria-labelledby="rosca-coming-title" style="padding:64px 24px;text-align:center;background:var(--cream) url('images/raiz-navidad-pattern.png') center / cover;">
       <div style="max-width:780px;margin:auto;padding:32px 24px;border:1px solid var(--terracotta);background:var(--cream);box-shadow:0 8px 30px rgba(43,30,24,.16);">
-        <span class="eyebrow">Coming soon</span>
-        <h2 id="rosca-coming-title">Rosca de Reyes</h2>
+        <span class="eyebrow">Pre-orders open</span>
+        <h2 id="rosca-coming-title">Rosca de Reyes</h2><a class="button primary" href="#rosca-menu">Choose your Rosca</a>
         <img src="images/ROSCON_DE_REYES_RAIZ_ATELIER_DUBLIN.png" alt="Ilustración de Melchor, Gaspar y Baltasar para la Rosca de Reyes mexicana de Raíz Atelier" width="1536" height="1024" loading="lazy" style="display:block;width:100%;max-width:680px;height:auto;margin:24px auto;border-radius:8px;">
         <p style="max-width:540px;margin:24px auto 10px;line-height:1.7;">A little gift to start planning our Rosca gathering together: eight stickers to share with family and friends on WhatsApp. Download them for free!</p>
         <a class="button primary" href="stickers-rosca-raiz.zip" download>Download your free stickers</a>
@@ -318,6 +318,10 @@
 
 
 
+    <section class="menu" id="rosca-menu" aria-labelledby="rosca-menu-title">
+      <div class="section-heading"><span class="eyebrow">Rosca de Reyes</span><h2 id="rosca-menu-title">A tradition that brings us together.</h2><p>30 × 40 cm · 4 Baby Jesus figurines included.</p><p>Non-edible figurines. Remove before eating.</p></div>
+      <div class="product-grid">
+<article class="product-card"><div class="product-copy"><h3>Traditional Rosca de Reyes</h3><p>Traditional Rosca. Choose it without filling or add homemade pineapple jam.</p><p class="product-price"><strong>€36 without filling · €40 with filling</strong></p><p>Filling supplement: +€4 per rosca.</p><div class="rosca-choice" data-name="Traditional Rosca de Reyes"><label for="rosca-filling-0">Filling</label><select id="rosca-filling-0" class="rosca-filling"><option value="Without filling">Without filling — €36</option><option value="Homemade pineapple jam">Homemade pineapple jam (+€4) — €40</option></select><label for="rosca-quantity-0">Quantity</label><input id="rosca-quantity-0" class="rosca-quantity" type="number" min="1" max="100" step="1" value="1"><button type="button" class="button primary rosca-add">Add to basket</button><p class="rosca-added" role="status"></p></div></div></article><article class="product-card"><div class="product-copy"><h3>Signature Brioche Rosca</h3><p>Almond & cocoa crunch on both varieties.</p><p class="product-price"><strong>€42 without filling · €46 with filling</strong></p><p>Filling supplement: +€4 per rosca.</p><p class="allergen-note">Contains almonds.</p><div class="rosca-choice" data-name="Signature Brioche Rosca"><label for="rosca-filling-1">Filling</label><select id="rosca-filling-1" class="rosca-filling"><option value="Without filling">Without filling — €42</option><option value="Apple & cream cheese">Apple & cream cheese (+€4) — €46</option></select><label for="rosca-quantity-1">Quantity</label><input id="rosca-quantity-1" class="rosca-quantity" type="number" min="1" max="100" step="1" value="1"><button type="button" class="button primary rosca-add">Add to basket</button><p class="rosca-added" role="status"></p></div></div></article></div><p>Limited availability. Freshly baked in small batches in Dublin.</p></section>
 <section class="menu" id="menu">
       <div class="section-heading">
         <span class="eyebrow">Shop</span>
@@ -456,7 +460,7 @@
     }
 
     const money=n=>new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR'}).format(n);
-    function linePrice(item){if(item.name==='Talavera Conchas'&&item.pack===5)return (20+(item.extra||0)*4.5)*item.count;if(item.name==='Pan de Muerto')return ({1:6.5,4:24,6:35}[item.pack])*item.count;const unit={'Talavera Conchas':4.50,'Traditional Conchas':4.50,'Gourmet Butter Conchas':5,'Mazapán Conchas':5,'Oaxacan Pan de Muerto':5.5}[item.name];return unit===undefined?null:unit*(item.pack+(item.extra||0))*item.count;}
+    function linePrice(item){if(item.name==='Traditional Rosca de Reyes'||item.name==='Signature Brioche Rosca')return ((item.name==='Traditional Rosca de Reyes'?36:42)+(item.flavour==='Without filling'?0:4))*item.count;if(item.name==='Talavera Conchas'&&item.pack===5)return (20+(item.extra||0)*4.5)*item.count;if(item.name==='Pan de Muerto')return ({1:6.5,4:24,6:35}[item.pack])*item.count;const unit={'Talavera Conchas':4.50,'Traditional Conchas':4.50,'Gourmet Butter Conchas':5,'Mazapán Conchas':5,'Oaxacan Pan de Muerto':5.5}[item.name];return unit===undefined?null:unit*(item.pack+(item.extra||0))*item.count;}
     function drawCart(){
       const lines=document.getElementById('basket-lines');lines.replaceChildren();
       if(!cart.length) lines.textContent='Your basket is empty.';
@@ -526,14 +530,22 @@
       window.open('https://wa.me/353873578235?text='+encodeURIComponent(buildOrderMessage()),'_blank','noopener,noreferrer');
     };
   </script>
-  <script src="raiz-language.js?v=20261118"></script>
-  <script src="order-summary.js?v=20261118"></script>
-  <script src="checkout-review.js?v=20261118"></script>
+  <script src="raiz-language.js?v=rosca-prices-v1"></script>
+  <script src="order-summary.js?v=rosca-prices-v1"></script>
+  <script src="checkout-review.js?v=rosca-prices-v1"></script>
 <script>
 document.querySelectorAll('.talavera-box-add').forEach(button=>button.addEventListener('click',()=>{
 const pack=Number(button.dataset.pack),existing=cart.find(i=>i.name==='Talavera Conchas'&&i.pack===pack&&i.flavour==='Talavera');
 if(existing)existing.count++;else cart.push({name:'Talavera Conchas',flavour:'Talavera',pack,count:1,extra:0});
 drawCart();document.getElementById('talavera-box-status').textContent=document.documentElement.lang==='es'?'Caja añadida al carrito':'Box added to basket';
+}));
+</script><script>
+document.querySelectorAll('.rosca-choice').forEach(choice=>choice.querySelector('.rosca-add').addEventListener('click',()=>{
+const input=choice.querySelector('.rosca-quantity');if(!input.reportValidity())return;
+const name=choice.dataset.name,flavour=choice.querySelector('.rosca-filling').value,count=Number(input.value);
+const existing=cart.find(i=>i.name===name&&i.flavour===flavour&&i.pack===1);
+if(existing)existing.count+=count;else cart.push({name,flavour,pack:1,count,extra:0});
+drawCart();choice.querySelector('.rosca-added').textContent=document.documentElement.lang==='es'?'Añadido al carrito':'Added to basket';
 }));
 </script></body>
 </html>

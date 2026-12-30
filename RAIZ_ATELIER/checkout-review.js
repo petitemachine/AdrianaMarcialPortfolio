@@ -53,7 +53,7 @@
     return ['RAÍZ ATELIER — ORDER REQUEST / SOLICITUD '+orderId,
       'Name: '+document.getElementById('customer-name').value.trim(),
       'Contact: '+document.getElementById('customer-contact').value.trim(),'',
-      ...s.lines.map(i=>`${i.name} | ${i.flavour} | ${i.quantity} pieces | ${currency(i.cents)}`),
+      ...s.lines.map(i=>i.name.includes('Rosca')?`${i.name} | ${i.flavour} | ${i.quantity} rosca(s) | ${currency(i.cents)}${i.flavour!=='Without filling'?' (filling supplement: +€4 per rosca)':''}`:`${i.name} | ${i.flavour} | ${i.quantity} pieces | ${currency(i.cents)}`),
       ...(s.panDiscount?['Pan de Muerto discount: −'+currency(s.panDiscount)]:[]),
       ...(s.conchaDiscount?['Traditional concha discount: −'+currency(s.conchaDiscount)]:[]),
       '',s.quantity+' pieces in ONE order / piezas en UN pedido','Subtotal: '+currency(s.total),
